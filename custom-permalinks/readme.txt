@@ -4,19 +4,19 @@ Tags: permalink, custom url, slug, redirect, seo
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.3.3
+Stable tag: 3.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A powerful WordPress plugin for full URL control. Set custom permalinks, auto-redirects, and use dynamic tags for ideal site structure and SEO.
+Set a custom URL for any post type, tag or category, and redirect the old one.
 
 == Description ==
 
-You want to take control of your WordPress site's URLs? The **Custom Permalinks** plugin gives you the power to set unique, custom URLs for any post, page, tag, or category. This means you can design your site's structure exactly how you envision it, rather than being limited by WordPress's default settings. When you set a custom permalink, the original post URL will be automatically redirected to your new, customized URL.
+You want to take control of your WordPress site's URLs? The **Custom Permalinks** plugin gives you the power to set unique, custom URLs for any post, page, custom post type, tag, or category. This means you can design your site's structure exactly how you envision it, rather than being limited by WordPress's default settings. When you set a custom permalink, the original post URL will be automatically redirected to your new, customized URL.
 
 === Key Features ===
 
-* **A custom URL for any content**: Set a unique permalink for any post, page, public custom post type (e.g. WooCommerce products), category, tag, or custom taxonomy term.
+* **A custom URL for any content**: Set a unique permalink for any post, page, public custom post type (e.g. WooCommerce products), category, or tag. Custom taxonomy terms need [Custom Permalinks Premium](https://www.custompermalinks.com/#pricing-section).
 * **Permalink structures per post type**: Define a structure for each public post type from tags like `%year%`, `%category%`, or your custom taxonomies. New content gets its permalink automatically, and you can still edit any permalink by hand.
 * **Automatic redirects**: The original URL redirects to the custom permalink, so existing links, bookmarks, and search rankings keep working.
 * **Multilingual**: Works with WPML and Polylang, with a separate custom permalink for each translation.
@@ -104,11 +104,11 @@ It shouldn't hurt it â€” since the original URL redirects to the new one, search
 
 = Can I set custom permalinks for categories and tags, not just posts and pages? =
 
-Yes. Custom Permalinks supports posts, pages, any public custom post type, and categories/tags (and other custom taxonomy terms).
+Yes. Custom Permalinks supports posts, pages, any public custom post type, categories, and tags. Custom taxonomy terms need [Custom Permalinks Premium](https://www.custompermalinks.com/#pricing-section).
 
 = Does it work with custom post types, like WooCommerce products? =
 
-Yes. You can set an individual custom permalink on any public custom post type, or define an automatic permalink structure for the entire post type from **Custom Permalinks \> Post Types Settings**.
+Yes. You can set an individual custom permalink on any public custom post type, or define an automatic permalink structure for the entire post type from **Custom Permalinks \> Settings \> Post Types**.
 
 = Is Custom Permalinks compatible with WPML or Polylang? =
 
@@ -128,7 +128,7 @@ Yes. The plugin adds a dedicated **Custom Permalinks Manager** role (and matchin
 
 = Can I use accented letters, uppercase letters, or extra hyphens in my permalinks? =
 
-By default, Custom Permalinks sanitizes permalinks the same way WordPress core does (lowercase, no accents, no repeated hyphens). Developers can lift these restrictions with the `custom_permalinks_allow_accents`, `custom_permalinks_allow_caps`, and `custom_permalinks_redundant_hyphens` filters. See the [Advanced Customization and Filters section on GitHub](https://github.com/samiahmedsiddiqui/custom-permalinks#advanced-customization-and-filters).
+By default, Custom Permalinks sanitizes permalinks the same way WordPress core does (lowercase, no accents, no hyphens at the start or end). You can turn on accented letters, capital letters, and hyphens at the start and end in **Custom Permalinks > Settings > General**. Developers can also use the `custom_permalinks_allow_accents`, `custom_permalinks_allow_caps`, and `custom_permalinks_redundant_hyphens` filters, which take priority over the settings. See the [Advanced Customization and Filters section on GitHub](https://github.com/samiahmedsiddiqui/custom-permalinks#advanced-customization-and-filters).
 
 = A page builder's front-end preview (Cornerstone, etc.) breaks or loses its editing mode on pages with a custom permalink =
 
@@ -162,11 +162,41 @@ Deactivating the plugin keeps all your saved custom permalinks in the database â
 
 1. Set a custom permalink for any post or page from the Custom Permalinks box in the editor.
 2. Post Types Permalinks lists every post, page, and custom post type with a custom permalink, with search and bulk delete.
-3. Taxonomies Permalinks lists every category, tag, and custom taxonomy term with a custom permalink.
-4. Post Types Settings: build a permalink structure for each post type from the available tags.
-5. Set a custom permalink for a category, tag, or custom taxonomy term on its edit screen.
+3. Taxonomies Permalinks lists every category and tag with a custom permalink.
+4. Settings, Post Types tab: build a permalink structure for each post type from the available tags, or turn a post type off.
+5. Set a custom permalink for a category or tag on its edit screen.
+6. Settings, General tab: choose which characters permalinks keep, the trailing slash rule, pagination and endpoint matching.
+7. Tools, URL tester: see which post or term a URL matches, what it loads and whether it redirects.
 
 == Changelog ==
+
+= 3.4.0 - Dec 7, 2026 =
+
+* Enhancement:
+  * [Category and tag permalinks are now stored in term meta](https://github.com/samiahmedsiddiqui/custom-permalinks/issues/220) instead of one option loaded on every request. Existing permalinks are moved in the background; run `wp custom-permalinks migrate-terms` or use the button on the Taxonomies Permalinks page if WP-Cron is disabled. The old `custom_permalink_table` option is still written for the next few months so downgrading keeps working.
+  * Saving a category or tag permalink that another term already uses now shows an error and keeps the previous permalink, instead of silently removing it.
+  * New **Custom Permalinks > Settings** page with General and Post Types tabs; it replaces the Post Types Settings page, whose old address now opens the Post Types tab.
+  * The General tab sets the defaults for options that needed code before: allow accented letters, allow capital letters, keep hyphens at the start and end of a permalink, keep `/page/2/` in requested URLs, and match URLs that continue after a custom permalink (endpoints). The matching filters still take priority.
+  * Added a **Trailing slash** rule (keep as entered, always add, always remove) that applies right away: links use the chosen form and the other form gets a 301 redirect. Saved permalinks aren't changed, so switching back restores them.
+  * New **Custom Permalinks > Tools** page with a system report to copy into a support request or GitHub issue: WordPress, server, plugin and theme details, the plugin's settings, and any theme or plugin code using its filters. It never includes user accounts, email addresses, post content or visitor details, and can hide the site's address.
+  * Added a **URL tester** to the Tools page: enter a URL to see which post or term it matches, what it loads, whether it redirects and why, and any other posts using the same custom permalink. It shows the result without changing anything.
+  * Added Custom Permalinks to **Tools > Site Health**: its details on the Info tab (included in "Copy site info to clipboard"), and checks for Plain permalinks, custom permalinks shared by more than one post, and an unfinished category and tag migration.
+  * Added an **Enabled** checkbox for each post type on the Post Types tab. Turning a post type off hides the permalink box and stops generating permalinks for it; custom permalinks it already has keep working. Post types turned off with the `custom_permalinks_exclude_post_type` filter are now listed as turned off by code instead of being hidden, and their permalink structure is no longer cleared when the settings are saved.
+  * Removed the About page, which listed other plugins that are mostly closed or no longer maintained, along with its stylesheet and images (about 900 KB).
+  * The Settings page and the editor's permalink field now use WordPress admin colours, and the active permalink tag follows the user's admin colour scheme.
+
+* Bug:
+  * Fixed [a `-2` being added to custom permalinks](https://wordpress.org/support/topic/some-url-have-a-2-at-the-end/) when a media file (attachment) had the same slug.
+  * Fixed [posts returning a 404](https://github.com/samiahmedsiddiqui/custom-permalinks/issues/55) when their category's custom permalink matched the start of their URL (e.g. a `101` category with posts at `101/post-name/` under the `/%category%/%postname%/` structure).
+  * Fixed posts loading at an old URL, or the wrong post loading, for up to a day after a custom permalink was changed, imported, or the post was trashed or restored, on sites with a persistent object cache (Redis, Memcached).
+  * Fixed permalinks that differ only by `/` or `-` (e.g. `alpha/beta` and `alpha-beta`) sharing a cache entry, so one could load the other's post.
+  * Fixed the privacy policy text, which said the plugin collects site details such as the URL and WordPress version. It collects and sends nothing.
+  * Fixed a new or renamed category or tag being unreachable when its default URL was already another term's custom permalink (e.g. a `New 1` category at `category/new-1/` after `New` was given that permalink). Its slug now gets a number added when it is created or its slug or parent changes, as WordPress does for duplicate slugs, also when a post's custom permalink uses that URL.
+  * Saving a category or tag permalink that a post or page already uses, as its custom permalink or its default URL, or that another term uses as its default URL, now shows an error and keeps the previous permalink. Permalinks that differ only by a trailing slash count as the same.
+  * Fixed a new post or page being unreachable when its default URL was already another post's or term's custom permalink (e.g. a `Plans and Pricing` page at `plans-and-pricing/` when the `Pricing` page uses that permalink). Its slug now gets a number added when it is published or its slug or parent changes. Other edits never change a slug, so existing URLs, including child pages and posts under a category, stay as they are. Posts that have a custom permalink, or get one from a post type structure, keep their slug.
+  * Saving a post's custom permalink that a category or tag already uses, as its custom permalink or its default URL, now adds a number to it, as it already did for other posts.
+  * A trashed post's custom permalink no longer blocks another post from using it. If the trashed post is restored and its permalink was taken, a number is added to it.
+  * Fixed a JavaScript error on the category and tag screens.
 
 = 3.3.3 - Oct 13, 2026 =
 
@@ -225,6 +255,9 @@ Deactivating the plugin keeps all your saved custom permalinks in the database â
 * For the changelog of earlier versions, please refer to the separate changelog.txt file.
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+Recommended update: adds Settings and Tools pages, moves category and tag permalinks to term meta in the background (downgrading still works), and stops posts, pages, categories and tags from sharing a URL. Also fixes stale permalinks with object caches and media files adding -2.
 
 = 3.3.2 =
 Recommended update: fixes custom permalinks in non-Latin scripts (e.g. Persian) returning a 404 since 3.3.0 when a shorter custom permalink matched the start of the URL, and with an endpoint such as /feed/ appended.

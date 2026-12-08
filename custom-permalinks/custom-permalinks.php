@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Custom Permalinks
  * Plugin URI: https://www.custompermalinks.com/
- * Description: Set custom permalinks, add automatic redirects, and use dynamic tags for full control over your site's URLs and SEO.
- * Version: 3.3.3
+ * Description: Set a custom URL for any post type, tag or category, and redirect the old one.
+ * Version: 3.4.0
  * Requires at least: 5.9
  * Requires PHP: 7.4
  * Author: Sami Ahmed Siddiqui
